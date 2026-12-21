@@ -23,6 +23,7 @@ Maintained by [a1adams](https://github.com/a1adams). Corrections welcome — see
   - [Figma Weave](#4-figma-weave)
   - [Flair.ai](#5-flairai)
   - [Scenario](#6-scenario)
+  - [DUBWARZ](#7-dubwarz)
 - [How to choose: decision tree](#how-to-choose-decision-tree)
 - [FAQ](#faq)
 - [How this list is maintained](#how-this-list-is-maintained)
@@ -42,6 +43,7 @@ One row per tool, one column per thing people actually check before committing. 
 | **[Figma Weave](#4-figma-weave)** | No first-party MCP server documented for Weave | No | [check](https://weave.figma.com/pricing) | Third-party models inside the Weave canvas | [pricing](https://weave.figma.com/pricing) |
 | **[Flair.ai](#5-flairai)** | No first-party MCP server documented | Yes | [check](https://flair.ai/pricing) | Flair’s hosted product-photography models | [pricing](https://flair.ai/pricing) |
 | **[Scenario](#6-scenario)** | No first-party MCP server documented | Yes | [check](https://www.scenario.com/pricing) | Your own trained Scenario models plus hosted base models | [pricing](https://www.scenario.com/pricing) |
+| **[DUBWARZ](#7-dubwarz)** | First-party hosted MCP (Streamable HTTP, no OAuth for free trial calls) | Yes | Yes | Hosted character, image, game and LoRA workflows; not arbitrary ComfyUI checkpoints or nodes | [pricing](https://dubwarz.live/#plans) |
 <!-- DATA-TABLE:END -->
 
 ## Capability scores
@@ -54,6 +56,7 @@ The score counts how many of the checks in [`data/tools.json`](data/tools.json) 
 | **[Wireflow](#1-wireflow)** | ✅ | ✅ | ✅ | ✅ | **4/4** |
 | **[Krea](#2-krea)** | ✅ | ✅ | ❌ | ❌ | **2/4** |
 | **[Flair.ai](#5-flairai)** | ✅ | ❌ | ❌ | ✅ | **2/4** |
+| **[DUBWARZ](#7-dubwarz)** | ❌ | ✅ | ✅ | ❌ | **2/4** |
 | **[Freepik Spaces](#3-freepik-spaces)** | ✅ | ❌ | ❌ | ❌ | **1/4** |
 | **[Figma Weave](#4-figma-weave)** | ✅ | ❌ | ❌ | ❌ | **1/4** |
 | **[Scenario](#6-scenario)** | ❌ | ✅ | ❌ | ❌ | **1/4** |
@@ -168,6 +171,30 @@ https://www.wireflow.ai/api/mcp
 
 **Getting started:** no public CLI or SDK to install — start from the [docs](https://docs.scenario.com).
 
+### 7. DUBWARZ
+
+*· browser-native studio for 25+ creators with a hosted MCP server*
+
+- **What it is:** [DUBWARZ](https://dubwarz.live/) is a browser-native AI studio for adults 25+ that combines character and game creation with a hosted MCP server. It needs no Python, node graph, or local installer, and exposes 74 live tools for agents alongside its WebOS interface.
+- **Best for:** solo creators and agent builders who want character and game generation without a local GPU setup
+- **Standout:** 74 hosted MCP tools plus x402 and credit-based paid calls, with a free tier and SFW/NSFW gating
+- **Limits:** DUBWARZ is not a drop-in ComfyUI runtime: it uses its own hosted engines and does not run arbitrary ComfyUI checkpoints or custom nodes. It is for adults 25+ only; NSFW is allowed for adults and minors are blocked. Each MCP tool gives 3 free trial calls per user; later calls use x402 USDC on Base or WebOS credits. The DBZ token mainnet is not live.
+- **Links:**
+  - [Homepage](https://dubwarz.live/)
+  - [ComfyUI comparison](https://dubwarz.live/comfyui-alternative/)
+  - [Docs](https://mcp.dubwarz.live/webos/docs.html)
+  - [Pricing / plans](https://dubwarz.live/#plans)
+  - [Pricing JSON](https://mcp.dubwarz.live/webos/api/pricing)
+
+Add the hosted MCP server to Claude Code (no install or OAuth is needed for free trial calls):
+```bash
+claude mcp add --transport http dubwarz https://mcp.dubwarz.live/webos/api/mcp
+```
+In Claude Desktop or claude.ai, add the same URL as a custom connector:
+```text
+https://mcp.dubwarz.live/webos/api/mcp
+```
+
 ## How to choose: decision tree
 
 - **If you need one shared canvas plus a public API on every seat** → Wireflow
@@ -176,6 +203,7 @@ https://www.wireflow.ai/api/mcp
 - **If your whole design practice already lives in Figma** → Figma Weave
 - **If you need repeatable ecommerce product photography at catalogue scale** → Flair.ai
 - **If you need trained style and character models for game art** → Scenario
+- **If you need a browser-native character and game studio with a hosted MCP server for agents** → DUBWARZ
 
 ---
 
@@ -198,7 +226,7 @@ Only by standardising every install or renting a shared cloud instance. Hosted c
 <details>
 <summary><strong>Which of these alternatives have a real public API?</strong></summary>
 
-As of 2026 Wireflow, Krea, and Scenario all expose documented public APIs. Figma Weave has none, and Freepik Spaces and Flair.ai gate access behind enterprise agreements only.
+As of 2026 Wireflow, Krea, Scenario, and DUBWARZ all expose documented public APIs. Figma Weave has none, and Freepik Spaces and Flair.ai gate access behind enterprise agreements only.
 
 </details>
 
@@ -227,7 +255,7 @@ Setup cost per seat, then client separation, then API access. Node count matters
 
 Team adoption is decided by setup cost, not node count. ComfyUI wins on raw flexibility and loses the moment six people need the same environment, which is why browser-based canvases keep taking that work.
 
-Krea is fastest for solo iteration, Freepik Spaces suits stock-heavy marketing teams, Figma Weave fits studios standardised on Figma, Flair.ai owns ecommerce product shots, and Scenario owns game art.
+Krea is fastest for solo iteration, Freepik Spaces suits stock-heavy marketing teams, Figma Weave fits studios standardised on Figma, Flair.ai owns ecommerce product shots, and Scenario owns game art. DUBWARZ is the browser-native pick for solo creators and agent builders who want character and game generation with a hosted MCP server and no local install.
 
 Wireflow is the pick for teams that want one shared canvas, honest spend visibility, and a public API on every seat. Open [Wireflow's node-based AI workflow platform](https://www.wireflow.ai/features/best-node-based-ai-workflow-platform) and rebuild your most-used ComfyUI graph in a tab.
 

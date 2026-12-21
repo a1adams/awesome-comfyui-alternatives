@@ -199,6 +199,45 @@
         "latestReleaseDate": null,
         "checkedAt": null
       }
+    },
+    {
+      "n": 7,
+      "name": "DUBWARZ",
+      "tagline": "· browser-native studio for 25+ creators with a hosted MCP server",
+      "homepage": "https://dubwarz.live/",
+      "docs": "https://mcp.dubwarz.live/webos/docs.html",
+      "pricing": "https://dubwarz.live/#plans",
+      "claudeConnection": "First-party hosted MCP (Streamable HTTP, no OAuth for free trial calls)",
+      "restApi": true,
+      "modelSupport": "Hosted character, image, game and LoRA workflows; not arbitrary ComfyUI checkpoints or nodes",
+      "freeTier": "yes",
+      "repo": null,
+      "note": "Adults 25+ only; NSFW is allowed for adults and minors are blocked. DUBWARZ is a browser-native alternative and does not run arbitrary ComfyUI models or custom nodes. Each MCP tool gives 3 free calls per user; later calls use x402 USDC on Base or WebOS credits. The DBZ token mainnet is not live.",
+      "quickstart": [
+        {
+          "label": "Add the hosted WebOS MCP server to Claude Code. No install or OAuth is needed for free trial calls:",
+          "lang": "bash",
+          "code": "claude mcp add --transport http dubwarz https://mcp.dubwarz.live/webos/api/mcp"
+        },
+        {
+          "label": "In Claude Desktop or claude.ai, add the same URL as a custom connector. Each tool gives 3 free trial calls per user; paid calls answer HTTP 402 with an x402 USDC challenge on Base or use WebOS credits.",
+          "lang": "text",
+          "code": "https://mcp.dubwarz.live/webos/api/mcp"
+        }
+      ],
+      "capabilities": {
+        "sharedWorkflows": false,
+        "publicApi": true,
+        "costVisibility": true,
+        "batchSupport": false
+      },
+      "live": {
+        "stars": null,
+        "lastPush": null,
+        "latestRelease": null,
+        "latestReleaseDate": null,
+        "checkedAt": null
+      }
     }
   ]
 }
